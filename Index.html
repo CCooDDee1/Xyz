@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why I Love You Shatakshu 🐼</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+        background: linear-gradient(120deg, #ffd6e8, #e0f7ff);
+        overflow: hidden;
+        text-align: center;
+    }
+    .screen {
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+    .active {
+        display: flex;
+    }
+    h1 {
+        font-size: 2.2em;
+        color: #ff4d88;
+    }
+    p {
+        font-size: 1.3em;
+        color: #444;
+        max-width: 90%;
+    }
+    button {
+        margin-top: 25px;
+        padding: 12px 28px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .primary {
+        background: #ff4d88;
+        color: white;
+    }
+    .secondary {
+        background: #ccc;
+    }
+    .panda {
+        font-size: 6em;
+        animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 4s infinite;
+        opacity: 0.7;
+    }
+    @keyframes float {
+        from { transform: translateY(100vh); }
+        to { transform: translateY(-10vh); }
+    }
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="screen active" id="s1">
+    <div class="panda">🐼</div>
+    <h1>Hi Shatakshu 💖</h1>
+    <p>I made something cute just for you…</p>
+    <button class="primary" onclick="next()">Start Our Story</button>
+</div>
+
+<div class="screen" id="s2">
+    <div class="panda">🐼🌸</div>
+    <h1>Reason #1</h1>
+    <p>I love you because you make my bad days feel lighter.</p>
+    <button class="primary" onclick="next()">Next</button>
+</div>
+
+<div class="screen" id="s3">
+    <div class="panda">🐼😄🐼</div>
+    <h1>Reason #2</h1>
+    <p>Even our silly fights are cute and make me smile.</p>
+    <button class="primary" onclick="next()">Next</button>
+</div>
+
+<div class="screen" id="s4">
+    <div class="panda">🐼🤗🐼</div>
+    <h1>Reason #3</h1>
+    <p>You are my safe place and my comfort.</p>
+    <button class="primary" onclick="next()">Next</button>
+</div>
+
+<div class="screen" id="s5">
+    <div class="panda">🐼✨</div>
+    <h1>Reason #4</h1>
+    <p>You make normal moments feel special.</p>
+    <button class="primary" onclick="next()">Next</button>
+</div>
+
+<div class="screen" id="s6">
+    <div class="panda">🐼💞</div>
+    <h1>Reason #5</h1>
+    <p>I love you because you are just… YOU.</p>
+    <button class="primary" onclick="next()">Final Question</button>
+</div>
+
+<div class="screen" id="s7">
+    <div class="panda">🐼❤️🐼</div>
+    <h1>Will you be my Valentine, Shatakshu?</h1>
+    <div>
+        <button id="yesBtn" class="primary" onclick="yes()">YES 💖</button>
+        <button id="noBtn" class="secondary" onclick="no()">NO 😶</button>
+    </div>
+</div>
+
+<div class="screen" id="s8">
+    <div class="panda">🐼🎉🐼</div>
+    <h1>Best decision ever 😌</h1>
+    <p>I love you Shatakshu. Forever and always. 💕</p>
+</div>
+
+<script>
+let current = 1;
+let noClicks = 0;
+
+function next() {
+    document.getElementById("music").play();
+    document.getElementById("s" + current).classList.remove("active");
+    current++;
+    document.getElementById("s" + current).classList.add("active");
+}
+
+function no() {
+    noClicks++;
+    let noBtn = document.getElementById("noBtn");
+    let yesBtn = document.getElementById("yesBtn");
+
+    let noScale = Math.max(0.2, 1 - noClicks * 0.25);
+    let yesScale = 1 + noClicks * 0.3;
+
+    noBtn.style.transform = `scale(${noScale})`;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    if (noClicks >= 4) {
+        noBtn.style.display = "none";
+        document.querySelector("#s7 h1").innerText =
+            "Okay fine… you only have one option now 😌";
+    } else {
+        document.querySelector("#s7 h1").innerText =
+            "Please… will you be my Valentine? 🥺";
+    }
+}
+
+function yes() {
+    document.getElementById("s7").classList.remove("active");
+    document.getElementById("s8").classList.add("active");
+    confetti();
+}
+
+function confetti() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
